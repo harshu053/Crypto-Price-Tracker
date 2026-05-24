@@ -1,0 +1,45 @@
+.conn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-neutral);
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  &--connected &__dot {
+    background: var(--color-positive);
+    box-shadow: 0 0 6px var(--color-positive);
+    animation: pulse 2s infinite;
+  }
+
+  &--connecting &__dot,
+  &--reconnecting &__dot {
+    background: var(--color-accent);
+    animation: spin 1s linear infinite;
+  }
+
+  &--disconnected &__dot {
+    background: var(--color-negative);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

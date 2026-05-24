@@ -1,0 +1,152 @@
+/* ── Dark Theme (default) ─────────────────────────────── */
+:root {
+  --color-bg: #0b0e11;
+  --color-surface: #161b22;
+  --color-surface-hover: #1f2937;
+  --color-surface-elevated: #1a2332;
+  --color-border: #2d3748;
+  --color-border-light: #374151;
+  --color-text-primary: #eaeaea;
+  --color-text-secondary: #8b95a5;
+  --color-text-tertiary: #4b5563;
+  --color-positive: #0ecb81;
+  --color-negative: #f6465d;
+  --color-neutral: #6b7280;
+  --color-accent: #f0b90b;
+  --color-accent-hover: #d4a30a;
+  --color-highlight-buy: rgba(14, 203, 129, 0.08);
+  --color-highlight-sell: rgba(246, 70, 93, 0.08);
+  --color-depth-buy: rgba(14, 203, 129, 0.12);
+  --color-depth-sell: rgba(246, 70, 93, 0.12);
+  --color-scrollbar: #2d3748;
+  --color-scrollbar-thumb: #4b5563;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --header-height: 56px;
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* ── Light Theme ──────────────────────────────────────── */
+[data-theme='light'] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8fafc;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-light: #edf2f7;
+  --color-text-primary: #1a202c;
+  --color-text-secondary: #718096;
+  --color-text-tertiary: #a0aec0;
+  --color-positive: #0c9a62;
+  --color-negative: #d63245;
+  --color-highlight-buy: rgba(12, 154, 98, 0.06);
+  --color-highlight-sell: rgba(214, 50, 69, 0.06);
+  --color-depth-buy: rgba(12, 154, 98, 0.1);
+  --color-depth-sell: rgba(214, 50, 69, 0.1);
+  --color-scrollbar: #e2e8f0;
+  --color-scrollbar-thumb: #cbd5e0;
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes tradeFlash {
+  0% { background-color: rgba(14, 203, 129, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes tradeSellFlash {
+  0% { background-color: rgba(246, 70, 93, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes priceUp {
+  0% { color: var(--color-positive); }
+  100% { color: var(--color-text-primary); }
+}
+
+@keyframes priceDown {
+  0% { color: var(--color-negative); }
+  100% { color: var(--color-text-primary); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: var(--radius-pill);
+}
+
+/* ── Utility classes ─────────────────────────────────── */
+.positive { color: var(--color-positive); }
+.negative { color: var(--color-negative); }
+.mono { font-family: var(--font-mono); }

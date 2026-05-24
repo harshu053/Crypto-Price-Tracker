@@ -1,0 +1,48 @@
+.ob-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--spacing-sm);
+  overflow: hidden;
+
+  &__depth {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    transition: width 0.15s ease;
+    pointer-events: none;
+  }
+
+  &--ask &__depth { background: var(--color-depth-sell); }
+  &--bid &__depth { background: var(--color-depth-buy); }
+
+  &__price {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+
+    &--empty { color: var(--color-text-tertiary); }
+  }
+
+  &--ask &__price { color: var(--color-negative); }
+  &--bid &__price { color: var(--color-positive); }
+
+  &__qty,
+  &__total {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+}

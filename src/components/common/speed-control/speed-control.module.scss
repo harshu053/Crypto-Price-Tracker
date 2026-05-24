@@ -1,0 +1,30 @@
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px 3px 12px;
+
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__select {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+    option {
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+    }
+  }
+}

@@ -1,0 +1,49 @@
+.trade-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 50px 70px;
+  align-items: center;
+  height: 30px;
+  padding: 0 var(--spacing-sm);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition-fast);
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &--buy &__price { color: var(--color-positive); }
+  &--sell &__price { color: var(--color-negative); }
+
+  &--buy &__side { color: var(--color-positive); }
+  &--sell &__side { color: var(--color-negative); }
+
+  &--flash-buy { animation: tradeFlash 0.8s ease-out; }
+  &--flash-sell { animation: tradeSellFlash 0.8s ease-out; }
+
+  &__price {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  &__size {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    text-align: right;
+  }
+
+  &__side {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  &__time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-tertiary);
+    text-align: right;
+  }
+}

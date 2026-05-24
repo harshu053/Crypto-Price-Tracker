@@ -1,0 +1,22 @@
+.change-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-neutral);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+
+  &--positive {
+    color: var(--color-positive);
+    background-color: rgba(14, 203, 129, 0.1);
+  }
+
+  &--negative {
+    color: var(--color-negative);
+    background-color: rgba(246, 70, 93, 0.1);
+  }
+}

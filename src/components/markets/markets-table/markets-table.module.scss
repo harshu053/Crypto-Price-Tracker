@@ -1,0 +1,60 @@
+.table-wrap {
+  overflow-x: auto;
+}
+
+.markets-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__th-star {
+    width: 36px;
+    padding-left: 12px;
+  }
+
+  &__th {
+    padding: 10px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+
+    &:hover { color: var(--color-text-primary); }
+
+    &--right { text-align: right; }
+
+    &--desktop {
+      @media (max-width: 768px) { display: none; }
+    }
+
+    &--vol {
+      @media (max-width: 900px) { display: none; }
+    }
+
+    &--hilo {
+      @media (max-width: 1100px) { display: none; }
+    }
+
+    &--chart {
+      text-align: center;
+      cursor: default;
+      &:hover { color: var(--color-text-secondary); }
+
+      @media (max-width: 768px) { display: none; }
+    }
+  }
+}
+
+.sort-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 3px;
+  color: var(--color-text-secondary);
+
+  &--active { color: var(--color-accent); }
+}

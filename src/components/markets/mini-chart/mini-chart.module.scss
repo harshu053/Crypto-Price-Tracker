@@ -1,0 +1,8 @@
+.mini-chart {
+  display: block;
+
+  &__empty {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+}

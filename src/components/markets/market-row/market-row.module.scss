@@ -1,0 +1,148 @@
+.market-row {
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  td {
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+
+  &__star {
+    width: 36px;
+    padding-left: 12px !important;
+    padding-right: 4px !important;
+  }
+
+  &__contract {
+    min-width: 100px;
+  }
+
+  &__symbol-code {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    letter-spacing: 0.02em;
+  }
+
+  &__description {
+    min-width: 200px;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__desc-text {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-right: 8px;
+  }
+
+  &__leverage {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(240, 185, 11, 0.15);
+    color: var(--color-accent);
+    border: 1px solid rgba(240, 185, 11, 0.3);
+    border-radius: var(--radius-sm);
+  }
+
+  &__price {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-align: right;
+    min-width: 110px;
+    transition: color 0.3s ease;
+
+    &--up   { animation: priceUp 0.6s ease-out forwards; }
+    &--down { animation: priceDown 0.6s ease-out forwards; }
+  }
+
+  &__change {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: right;
+    min-width: 90px;
+    color: var(--color-text-secondary);
+
+    &--positive { color: var(--color-positive); }
+    &--negative { color: var(--color-negative); }
+  }
+
+  &__volume {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    text-align: right;
+    min-width: 100px;
+
+    @media (max-width: 900px) {
+      display: none;
+    }
+  }
+
+  &__hi-lo {
+    text-align: right;
+    min-width: 130px;
+
+    @media (max-width: 1100px) {
+      display: none;
+    }
+  }
+
+  &__hi-lo-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__hi {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-text-primary);
+  }
+
+  &__lo {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+  }
+
+  &__funding {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: right;
+    min-width: 90px;
+    padding-right: 16px !important;
+    color: var(--color-text-secondary);
+
+    &--positive { color: var(--color-positive); }
+    &--negative { color: var(--color-negative); }
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__chart {
+    text-align: center;
+    min-width: 96px;
+    padding: 0 12px !important;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
