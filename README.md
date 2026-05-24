@@ -21,7 +21,7 @@ bun start
 ```
 
 The server runs two services:
-- **WebSocket** on `ws://127.0.0.1:8080` — real-time market data
+- **WebSocket** on `ws://localhost:8080` — real-time market data
 - **HTTP API** on `http://localhost:3000` — runtime configuration
 
 ### 2. Start the frontend
@@ -34,7 +34,7 @@ npm start
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-> **Note:** The app connects to `ws://127.0.0.1:8080`. Start the mock server first or the status indicator will show "WS Connecting…" until it is available — it auto-reconnects with exponential backoff so no page reload is needed.
+> **Note:** The app connects to `ws://localhost:8080`. Start the mock server first or the status indicator will show "WS Connecting…" until it is available — it auto-reconnects with exponential backoff so no page reload is needed.
 
 ### Other commands
 
@@ -44,28 +44,6 @@ npm run type-check   # TypeScript check (0 errors expected)
 npm test             # Vitest unit tests
 npm run lint         # ESLint
 ```
-
----
-
-## Troubleshooting
-
-### WebSocket stuck on "WS Connecting…"
-
-The mock server's README says to use `ws://localhost:8080`, but this can silently fail depending on your OS:
-
-| OS | What happens with `localhost` |
-|---|---|
-| **macOS / Linux** | `localhost` always resolves to `127.0.0.1` (IPv4) — works fine |
-| **Windows** | `localhost` can resolve to `::1` (IPv6) first; the mock server only binds to IPv4, so the connection is refused |
-
-The frontend intentionally uses `ws://127.0.0.1:8080` (explicit IPv4) in `src/constants/url.constants.ts` to avoid this Windows issue. If you ever switch it to `localhost` and the status stays on "WS Connecting…", revert it to:
-
-```ts
-// src/constants/url.constants.ts
-export const WS_URL = 'ws://127.0.0.1:8080';
-```
-
-On macOS/Linux both `ws://localhost:8080` and `ws://127.0.0.1:8080` work identically.
 
 ---
 
